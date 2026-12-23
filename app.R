@@ -1162,7 +1162,7 @@ server <- function(input, output, session) {
     
     update_modal_spinner(text = "Performing ComBat Correction")
     
-    dataset_combat_corrected <- ComBat(t(dataset), batch = sapply(strsplit(rownames(dataset), "[.]"), "[", 1), mod=NULL)
+    dataset_combat_corrected <- ComBat(t(log10(dataset)), batch = sapply(strsplit(rownames(dataset), "[.]"), "[", 1), mod=NULL)
     
     workingdatasets$combat_batcheffect_corrected_dataset <- dataset_combat_corrected
     
